@@ -5,11 +5,11 @@ export class TrackSegment {
   static #MIN_RADIUS = 6;
   static #MAX_RADIUS = 23;
   static #SURFACE_FRICTION = {
-    "сухий асфальт": 0.8,
-    "бетонні плити": 0.6,
-    "мокрий асфальт": 0.4,
-    гравій: 0.3,
-    "мокрий бетон": 0.2,
+    dryAsphalt: 0.8,
+    concreteSlabs: 0.6,
+    wetAsphalt: 0.4,
+    gravel: 0.3,
+    wetConcrete: 0.2,
   };
 
   constructor() {
@@ -54,13 +54,13 @@ export class TrackSegment {
 
   #randomSurface() {
     const surfaces = [
-      "сухий асфальт",
-      "гравій",
-      "бетонні плити",
-      "мокрий асфальт",
-      "мокрий бетон",
+      "dryAsphalt",
+      "gravel",
+      "concreteSlabs",
+      "wetAsphalt",
+      "wetConcrete",
     ];
-    const randomSurface = Math.floor(Math.random() * surfaces.length);
-    return surfaces[randomSurface];
+    const randomIndex = Math.floor(Math.random() * surfaces.length);
+    return surfaces[randomIndex];
   }
 }
