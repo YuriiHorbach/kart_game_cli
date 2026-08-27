@@ -22,10 +22,13 @@ export class KartGame {
 
         console.log(`Surface type: ${this.#track.getSurface()}`);
 
-        const speedTipp = this.#track.getMaxSaveSpeed() + this.#randomNumber();
+        console.log(this.#track.getRadius(), this.#track.getSurface());
+
         const speed = Number(
           await rl.question(
-            `The approximate optimal speed on this track is ${speedTipp}(+/-). What is your speed?\n`
+            `The approximate optimal speed on this track is ${
+              this.#speedTipp
+            }(+/-). What is your speed?\n`
           )
         );
 
@@ -57,6 +60,15 @@ export class KartGame {
     } finally {
       rl.close();
     }
+  }
+
+  #speedTipp() {
+    return (
+      this.#track.getMaxSaveSpeed(
+        this.#track.getRadius(),
+        this.#track.getSurface()
+      ) + this.#randomNumber()
+    );
   }
 
   #randomNumber() {

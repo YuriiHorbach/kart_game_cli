@@ -6,9 +6,9 @@ export class Racer {
     this.#name = name;
   }
 
-  setSpeed(value) {
+  set speed(value) {
     if (value < 0 || value > 200) {
-      return "Speed should be between 0 and 200";
+      throw new Error("Speed should be between 0 and 200");
     }
 
     this.#speed = value;
@@ -18,7 +18,7 @@ export class Racer {
     return this.#speed;
   }
 
-  getInfo() {
+  get info() {
     return {
       name: this.#name,
       current_speeed: this.#speed,

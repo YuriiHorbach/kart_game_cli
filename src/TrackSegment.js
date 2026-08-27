@@ -1,6 +1,7 @@
 export class TrackSegment {
   #surface;
   #radius;
+  #maxSaveSpeed;
 
   static #MIN_RADIUS = 6;
   static #MAX_RADIUS = 23;
@@ -22,29 +23,28 @@ export class TrackSegment {
     Object.freeze(this);
   }
 
-  getRadius() {
+  get radius() {
     return this.#radius;
   }
 
-  getSurface() {
+  get surface() {
     return this.#surface;
   }
 
-  getMaxSaveSpeed() {
-    let trackSegmentFriction =
-      TrackSegment.#SURFACE_FRICTION[this.getSurface()];
+  get maxSaveSpeed() {
+    const friction = TrackSegment.#SURFACE_FRICTION[this.#surface];
 
-    return Math.round(
-      this.#calculateSaveSpeed(this.#radius, trackSegmentFriction)
-    );
+    return Math.round(this.#calculateSaveSpeed(this.#radius, friction));
   }
 
   #calculateSaveSpeed(radius, surface) {
-    const GRAVITY = 9.81;
-    const KM_H_TO_MS = 3.6;
-    const PHYSICS_BRIDGE_CONSTANT = Math.round(
-      GRAVITY * Math.pow(KM_H_TO_MS, 2)
-    );
+    // const GRAVITY = 9.81;
+    // const KM_H_TO_MS = 3.6;
+    // const PHYSICS_BRIDGE_CONSTANT = Math.round(
+    //   GRAVITY * Math.pow(KM_H_TO_MS, 2)
+    // );
+    const PHYSICS_BRIDGE_CONSTANT = 12.96;
+
     return Math.sqrt(PHYSICS_BRIDGE_CONSTANT * surface * radius);
   }
 
