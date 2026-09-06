@@ -22,7 +22,9 @@ export class KartGame {
 
         console.log(`Surface type: ${this.#track.surface}`);
 
-        console.log(this.#track.radius, this.#track.surface);
+        console.log(
+          `Radius: ${this.#track.radius} Surface: ${this.#track.surface}`
+        );
 
         const speed = Number(
           await rl.question(
@@ -36,7 +38,7 @@ export class KartGame {
         }
 
         if (!this.#checkCrash(speed)) {
-          this.#racer.setSpeed(speed);
+          this.#racer.speed = speed;
           console.log(`current speed ${this.#racer.speed}`);
           console.log(this.#track.surface);
 
@@ -69,7 +71,7 @@ export class KartGame {
   }
 
   #checkCrash(racer_speed) {
-    return racer_speed > this.#track.getMaxSaveSpeed();
+    return racer_speed > this.#track.maxSaveSpeed;
   }
 
   #checkFinish(distance) {
